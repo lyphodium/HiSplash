@@ -32,11 +32,11 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Java 25
+      - name: Setup Java 17
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: "25"
+          java-version: "17"
 
       - name: Setup Java 21
         uses: actions/setup-java@v4
@@ -44,11 +44,11 @@ jobs:
           distribution: temurin
           java-version: "21"
 
-      - name: Setup Java 17
+      - name: Setup Java 25
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: "17"
+          java-version: "25"
 
       - name: Resolve version
         id: meta
@@ -99,8 +99,6 @@ jobs:
     env:
       MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
       CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
-      MODRINTH_ID: ${{ vars.MODRINTH_ID }}
-      CURSEFORGE_ID: ${{ vars.CURSEFORGE_ID }}
     strategy:
       fail-fast: false
       max-parallel: 1
@@ -146,10 +144,10 @@ jobs:
           path: build/releases
 
       - name: Publish to Modrinth
-        if: ${{ (github.event_name == 'push' || inputs.publish_modrinth) && env.MODRINTH_TOKEN != '' && env.MODRINTH_ID != '' }}
+        if: ${{ (github.event_name == 'push' || inputs.publish_modrinth) && env.MODRINTH_TOKEN != '' }}
         uses: Kira-NT/mc-publish@v3.3.2
         with:
-          modrinth-id: ${{ env.MODRINTH_ID }}
+          modrinth-id: EioBCrKC
           modrinth-token: ${{ env.MODRINTH_TOKEN }}
           files: build/releases/hisplash-${{ needs.build.outputs.version }}+mc${{ matrix.target }}.jar
           name: HiSplash ${{ needs.build.outputs.version }} (${{ matrix.label }})
@@ -162,10 +160,10 @@ jobs:
           changelog: HiSplash ${{ needs.build.outputs.version }} for Minecraft ${{ matrix.label }} (Fabric/Quilt).
 
       - name: Publish to CurseForge
-        if: ${{ (github.event_name == 'push' || inputs.publish_curseforge) && env.CURSEFORGE_TOKEN != '' && env.CURSEFORGE_ID != '' }}
+        if: ${{ (github.event_name == 'push' || inputs.publish_curseforge) && env.CURSEFORGE_TOKEN != '' }}
         uses: Kira-NT/mc-publish@v3.3.2
         with:
-          curseforge-id: ${{ env.CURSEFORGE_ID }}
+          curseforge-id: 1904706
           curseforge-token: ${{ env.CURSEFORGE_TOKEN }}
           files: build/releases/hisplash-${{ needs.build.outputs.version }}+mc${{ matrix.target }}.jar
           name: HiSplash ${{ needs.build.outputs.version }} (${{ matrix.label }})
