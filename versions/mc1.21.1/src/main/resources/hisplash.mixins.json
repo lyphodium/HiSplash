@@ -1,0 +1,19 @@
+{
+	"required": true,
+	"minVersion": "0.8",
+	"package": "com.lyphodium.hisplash.mixin",
+	"compatibilityLevel": "JAVA_21",
+	"plugin": "com.lyphodium.hisplash.HiSplashMixinPlugin",
+	"client": [
+		"SplashManagerMixin",
+		"SplashRendererMixin",
+		"TitleScreenMixin",
+		"MouseHandlerMixin",
+		"ModsScreenMixin",
+		"MultiLineEditBoxAccessor",
+		"AbstractScrollWidgetAccessor"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

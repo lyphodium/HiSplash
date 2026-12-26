@@ -1,0 +1,52 @@
+{
+	"schemaVersion": 1,
+	"id": "hisplash",
+	"version": "${version}",
+	"name": "HiSplash",
+	"description": "Customize title screen splashes with .txt files, an in-game editor, color, animation, and click-to-change support.",
+	"authors": [
+		"lyphodium"
+	],
+	"contributors": [
+		"Ambar-Bochka Team"
+	],
+	"license": "All-Rights-Reserved",
+	"contact": {
+		"homepage": "https://github.com/lyphodium/HiSplash",
+		"sources": "https://github.com/lyphodium/HiSplash",
+		"issues": "https://github.com/lyphodium/HiSplash/issues"
+	},
+	"icon": "assets/hisplash/icon.png",
+	"environment": "client",
+	"entrypoints": {
+		"client": [
+			"com.lyphodium.hisplash.HiSplash"
+		],
+		"modmenu": [
+			"com.lyphodium.hisplash.integration.HiSplashModMenu"
+		]
+	},
+	"mixins": [
+		"hisplash.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.16.9",
+		"minecraft": "~1.21.4",
+		"java": ">=21"
+	},
+	"suggests": {
+		"modmenu": "*",
+		"yet_another_config_lib_v3": "*"
+	},
+	"custom": {
+		"modmenu": {
+			"badges": [],
+			"links": {
+				"modmenu.github_releases": "https://github.com/lyphodium/HiSplash/releases",
+				"modmenu.modrinth": "https://modrinth.com/user/lyphodium",
+				"modmenu.curseforge": "https://www.curseforge.com/members/lyphodium/projects"
+			}
+		},
+		"team": "Ambar-Bochka Team"
+	}
+}

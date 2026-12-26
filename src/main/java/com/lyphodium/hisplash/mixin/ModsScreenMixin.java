@@ -1,0 +1,18 @@
+package com.lyphodium.hisplash.mixin;
+
+import com.lyphodium.hisplash.integration.ModMenuHeadRenderer;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Pseudo;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+
+@Pseudo
+@Mixin(targets = "com.terraformersmc.modmenu.gui.ModsScreen", remap = false)
+public class ModsScreenMixin {
+	@Inject(method = "extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V", at = @At("TAIL"), require = 0)
+	private void hisplash$drawAuthorHead(GuiGraphicsExtractor graphics, CallbackInfo ci) {
+		ModMenuHeadRenderer.renderAuthorHead(this, graphics);
+	}
+}
